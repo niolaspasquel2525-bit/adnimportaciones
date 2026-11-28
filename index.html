@@ -319,6 +319,18 @@
   .roadmap-wrap{padding:0 1.5rem;margin-top:0.75rem;}
   @media (min-width:640px){ .roadmap-wrap{padding:0 2.5rem;} }
   .roadmap{border:1px dashed var(--hairline);border-radius:var(--radius-card);background:var(--surface-card);padding:1.5rem 1.6rem;display:flex;justify-content:space-between;gap:1.5rem;align-items:center;flex-wrap:wrap;}
+  .ubicacion{padding:6rem 1.5rem;}
+  @media (min-width:640px){ .ubicacion{padding:6rem 2.5rem;} }
+  .ubicacion-grid{display:grid;gap:2rem;margin-top:2.5rem;}
+  @media (min-width:900px){ .ubicacion-grid{grid-template-columns:1fr 1.3fr;align-items:stretch;} }
+  .ubicacion-info{display:flex;flex-direction:column;gap:1rem;}
+  .ubicacion-info p{color:var(--ink-soft);font-size:0.95rem;line-height:1.65;margin:0;}
+  .ubicacion-info ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.6rem;}
+  .ubicacion-info li{display:flex;gap:0.6rem;align-items:flex-start;font-size:0.9rem;color:var(--ink);}
+  .ubicacion-info li span{flex:0 0 auto;}
+  .ubicacion-map{border-radius:var(--radius-card);overflow:hidden;min-height:320px;border:1px solid var(--hairline);background:var(--surface-card);}
+  .ubicacion-map iframe{width:100%;height:100%;min-height:320px;border:0;display:block;}
+  .ubicacion-link{margin-top:0.5rem;align-self:flex-start;}
   .roadmap .t{font-weight:600;font-size:0.95rem;}
   .roadmap .d{font-size:0.82rem;color:var(--ink-soft);max-width:38rem;line-height:1.5;margin-top:0.2rem;}
   .roadmap .pill{font-size:0.68rem;font-weight:700;letter-spacing:0.04em;background:#fbe9d4;color:#9c5311;padding:0.3rem 0.75rem;border-radius:var(--radius-pill);text-transform:uppercase;white-space:nowrap;}
@@ -673,6 +685,29 @@
     </div>
   </div>
 
+  <section class="ubicacion" id="ubicacion">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow dark"><i></i>Dónde estamos</span>
+        <h2 class="section-title">Encuéntranos<br>en Conocoto</h2>
+      </div>
+    </div>
+    <div class="ubicacion-grid">
+      <div class="ubicacion-info">
+        <p>ADN Importaciones USA opera desde el Valle de los Chillos, en Conocoto, al sur de Quito. Coordina tu pedido o retiro directo por WhatsApp — confirmamos contigo el punto de entrega exacto antes de cada entrega.</p>
+        <ul>
+          <li><span>📍</span> Conocoto, Valle de los Chillos — Quito, Ecuador</li>
+          <li><span>💬</span> WhatsApp: +593 98 729 2016</li>
+          <li><span>🚚</span> Envíos a todo Ecuador, retiro coordinado en Conocoto</li>
+        </ul>
+        <a class="pill-btn solid ubicacion-link" href="https://www.google.com/maps/place/ADN+Importaciones+USA/@-0.294743,-78.4693194,18z/data=!4m6!3m5!1s0x91d5bd4eb83aa199:0x93915ae74a98b341!8m2!3d-0.2949504!4d-78.4682674!16s%2Fg%2F11sfrltbj4" target="_blank" rel="noopener">Ver en Google Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="ubicacion-map">
+        <iframe src="https://www.google.com/maps?q=-0.2949504,-78.4682674&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación de ADN Importaciones USA en Conocoto, Quito"></iframe>
+      </div>
+    </div>
+  </section>
+
   <footer id="contacto">
     <div class="cta-band">
       <div>
@@ -686,7 +721,7 @@
         <div class="mark"><img class="brand-mark-logo" src="/adn-lion.png" alt="" width="24" height="27">ADN Importaciones</div>
         <p>Importamos todo tipo de producto directamente desde Estados Unidos, bajo pedido. Catálogo digital y pedidos directos por WhatsApp.</p>
         <address>
-          <span>📍 Quito, Ecuador</span>
+          <span>📍 Conocoto, Quito</span>
           <a href="https://api.whatsapp.com/send?phone=593987292016">💬 WhatsApp: +593 98 729 2016</a>
           <a href="https://www.instagram.com/adn_soluciones_y_servicios/" target="_blank" rel="noopener">📷 Instagram</a>
           <a href="https://www.facebook.com/profile.php?id=100064837791260" target="_blank" rel="noopener">👍 Facebook</a>
