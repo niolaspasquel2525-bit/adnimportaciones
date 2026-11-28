@@ -72,18 +72,18 @@
   .reveal-scale{opacity:0;transform:scale(0.9);transition:opacity 0.6s cubic-bezier(.16,1,.3,1), transform 0.6s cubic-bezier(.16,1,.3,1);}
   .reveal-scale.in{opacity:1;transform:scale(1);}
 
-  /* ---------- loader ---------- */
-  #loader{position:fixed;inset:0;z-index:200;background:var(--brand-deep);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transition:transform 0.85s cubic-bezier(.65,0,.35,1);}
+  /* ---------- loader: logo build animation ---------- */
+  #loader{position:fixed;inset:0;z-index:200;background:var(--brand-deep);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform 0.85s cubic-bezier(.65,0,.35,1);}
   #loader.exit{transform:translateY(-105%);}
-  .loader-mark{display:flex;align-items:center;gap:0.5rem;opacity:0;transform:translateY(16px);transition:opacity 0.5s ease, transform 0.5s ease;}
-  .loader-mark.in{opacity:1;transform:translateY(0);}
-  .loader-mark svg{width:1.75rem;height:1.75rem;}
-  .loader-logo{width:5rem;height:auto;filter:grayscale(1) brightness(1.5);transition:filter 1.1s cubic-bezier(.16,1,.3,1) 0.15s;}
-  .loader-mark.in .loader-logo{filter:grayscale(0) brightness(1);}
-  .loader-mark b{font-size:1.5rem;font-weight:500;text-transform:uppercase;letter-spacing:0.2em;}
-  .loader-track{width:10rem;height:1px;border-radius:var(--radius-pill);background:rgba(255,255,255,0.2);overflow:hidden;}
-  .loader-fill{width:100%;height:100%;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform 0.38s cubic-bezier(.65,0,.35,1) 0.06s;}
-  .loader-fill.go{transform:scaleX(1);}
+  #loaderSvg{display:block;max-width:84vw;}
+  .gl-outline{fill:none;stroke:#F3ECDD;stroke-linecap:round;stroke-linejoin:round;stroke-width:3;}
+  .gl-fill{fill:#FBF6EF;}
+  .gl-fill-group{opacity:0;}
+  .loader-controls{position:absolute;right:1.25rem;bottom:1.25rem;display:flex;gap:0.6rem;}
+  .loader-controls button{width:2.25rem;height:2.25rem;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:.9rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  .loader-controls button:hover{background:rgba(255,255,255,.18);}
+  .loader-controls button:focus-visible{outline:2px solid #E6C565;outline-offset:2px;}
+  .loader-controls button:disabled{opacity:0;pointer-events:none;}
 
   /* ---------- header ---------- */
   .stamp-bar{background:var(--brand-deep);color:#fff;font-size:0.72rem;letter-spacing:0.04em;border-radius:var(--radius-card) var(--radius-card) 0 0;}
@@ -437,10 +437,50 @@
 <body>
 
 <div id="loader">
-  <div class="loader-mark">
-    <img class="loader-logo" src="/adn-lion.png" alt="ADN Importaciones">
+  <svg id="loaderSvg" viewBox="0 0 480 460" width="280" height="268" role="img" aria-label="Logo de ADN Importaciones, dibujándose">
+    <path id="ringPath" d="M240,16 A84,84 0 1,1 239.9,16 Z" fill="none" stroke="#E6C565" stroke-width="5" stroke-linecap="round"/>
+    <image id="lionImg" href="/adn-lion.png" x="175" y="20" width="131" height="150" opacity="0"/>
+      <g class="gl-outline-group">
+        <path class="gl gl-outline" data-delay="120" transform="translate(53.44,334) scale(0.16000,-0.16000)" d="M1 0 277 708H437L710 0H556L512 121H199L155 0ZM245 250H467L357 556Z"/>
+        <path class="gl gl-outline" data-delay="230" transform="translate(177.20,334) scale(0.16000,-0.16000)" d="M75 0V708H342Q453 708 531.5 666.5Q610 625 651.5 545.5Q693 466 693 352Q693 241 652.5 162.0Q612 83 534.0 41.5Q456 0 343 0ZM218 131H342Q416 131 461.5 159.5Q507 188 528.0 238.0Q549 288 549 353Q549 416 528.5 467.0Q508 518 462.0 547.0Q416 576 339 576H218Z"/>
+        <path class="gl gl-outline" data-delay="340" transform="translate(304.00,334) scale(0.16000,-0.16000)" d="M75 0V708H221L548 229V708H691V0H549L218 474V0Z"/>
+        <path class="gl gl-outline" data-delay="120" transform="translate(20.76,380) scale(0.04200,-0.04200)" d="M75 0V708H218V0Z"/>
+        <path class="gl gl-outline" data-delay="131" transform="translate(40.07,380) scale(0.04200,-0.04200)" d="M75 0V708H265L454 366L641 708H824V0H681V517L480 158H422L218 517V0Z"/>
+        <path class="gl gl-outline" data-delay="142" transform="translate(84.82,380) scale(0.04200,-0.04200)" d="M75 0V708H351Q432 708 492.5 683.5Q553 659 586.0 605.5Q619 552 619 463Q619 380 582.5 324.0Q546 268 483.0 240.5Q420 213 340 213H218V0ZM218 341H338Q402 341 439.5 371.5Q477 402 477 464Q477 519 445.5 547.0Q414 575 345 575H218Z"/>
+        <path class="gl gl-outline" data-delay="153" transform="translate(119.25,380) scale(0.04200,-0.04200)" d="M385 -8Q276 -8 197.5 38.0Q119 84 77.5 165.5Q36 247 36 353Q36 461 78.5 543.0Q121 625 200.0 670.5Q279 716 388 716Q496 716 574.0 671.0Q652 626 694.5 545.0Q737 464 737 356Q737 250 694.5 167.5Q652 85 573.5 38.5Q495 -8 385 -8ZM387 126Q459 126 504.0 159.0Q549 192 569.5 244.0Q590 296 590 353Q590 395 578.5 436.0Q567 477 543.0 510.0Q519 543 480.0 562.5Q441 582 386 582Q315 582 270.0 549.5Q225 517 203.5 465.0Q182 413 182 354Q182 295 203.5 243.0Q225 191 270.5 158.5Q316 126 387 126Z"/>
+        <path class="gl gl-outline" data-delay="164" transform="translate(158.72,380) scale(0.04200,-0.04200)" d="M75 0V708H360Q413 708 461.5 697.5Q510 687 549.0 662.0Q588 637 610.5 592.5Q633 548 633 479Q633 428 616.0 387.0Q599 346 566.0 317.0Q533 288 487 272L644 0H483L345 249H218V0ZM218 376H350Q381 376 406.5 381.5Q432 387 450.5 399.0Q469 411 479.5 431.0Q490 451 490 480Q491 517 474.5 537.5Q458 558 428.5 566.5Q399 575 359 575H218Z"/>
+        <path class="gl gl-outline" data-delay="175" transform="translate(194.65,380) scale(0.04200,-0.04200)" d="M225 0V575H9V708H586V575H369V0Z"/>
+        <path class="gl gl-outline" data-delay="186" transform="translate(226.64,380) scale(0.04200,-0.04200)" d="M1 0 277 708H437L710 0H556L512 121H199L155 0ZM245 250H467L357 556Z"/>
+        <path class="gl gl-outline" data-delay="197" transform="translate(263.51,380) scale(0.04200,-0.04200)" d="M377 -8Q268 -8 191.5 36.5Q115 81 75.5 162.0Q36 243 36 351Q36 461 76.5 543.0Q117 625 193.0 670.5Q269 716 376 716Q457 716 521.0 688.5Q585 661 624.5 607.5Q664 554 674 476H536Q523 525 483.5 553.5Q444 582 379 582Q307 582 264.5 549.5Q222 517 203.0 465.5Q184 414 184 357Q184 298 204.0 245.0Q224 192 267.5 159.0Q311 126 382 126Q424 126 457.0 138.5Q490 151 511.5 175.0Q533 199 541 232H684Q675 155 632.0 101.0Q589 47 523.0 19.5Q457 -8 377 -8Z"/>
+        <path class="gl gl-outline" data-delay="208" transform="translate(300.49,380) scale(0.04200,-0.04200)" d="M75 0V708H218V0Z"/>
+        <path class="gl gl-outline" data-delay="219" transform="translate(319.80,380) scale(0.04200,-0.04200)" d="M385 -8Q276 -8 197.5 38.0Q119 84 77.5 165.5Q36 247 36 353Q36 461 78.5 543.0Q121 625 200.0 670.5Q279 716 388 716Q496 716 574.0 671.0Q652 626 694.5 545.0Q737 464 737 356Q737 250 694.5 167.5Q652 85 573.5 38.5Q495 -8 385 -8ZM387 126Q459 126 504.0 159.0Q549 192 569.5 244.0Q590 296 590 353Q590 395 578.5 436.0Q567 477 543.0 510.0Q519 543 480.0 562.5Q441 582 386 582Q315 582 270.0 549.5Q225 517 203.5 465.0Q182 413 182 354Q182 295 203.5 243.0Q225 191 270.5 158.5Q316 126 387 126Z"/>
+        <path class="gl gl-outline" data-delay="230" transform="translate(359.27,380) scale(0.04200,-0.04200)" d="M75 0V708H221L548 229V708H691V0H549L218 474V0Z"/>
+        <path class="gl gl-outline" data-delay="241" transform="translate(398.44,380) scale(0.04200,-0.04200)" d="M75 0V708H585V575H218V415H533V287H218V132H585V0Z"/>
+        <path class="gl gl-outline" data-delay="252" transform="translate(431.52,380) scale(0.04200,-0.04200)" d="M342 -8Q268 -8 204.5 15.0Q141 38 98.5 88.0Q56 138 45 217H191Q200 183 224.0 162.5Q248 142 281.5 133.0Q315 124 352 124Q380 124 407.0 131.0Q434 138 451.5 155.0Q469 172 469 201Q469 223 459.5 237.0Q450 251 432.5 259.5Q415 268 390 275Q369 281 346.5 285.0Q324 289 302.5 295.0Q281 301 261 309Q223 319 188.0 333.5Q153 348 126.0 370.5Q99 393 83.5 427.0Q68 461 68 509Q68 561 85.5 597.0Q103 633 132.5 656.5Q162 680 198.5 693.0Q235 706 272.0 711.0Q309 716 342 716Q411 716 466.0 692.0Q521 668 556.0 620.0Q591 572 596 499H457Q453 529 435.0 548.0Q417 567 389.5 576.0Q362 585 328 585Q306 585 285.0 581.0Q264 577 247.5 568.5Q231 560 221.5 546.0Q212 532 212 512Q212 492 223.0 477.5Q234 463 255.5 452.5Q277 442 306 433Q336 423 369.0 417.0Q402 411 432 401Q470 391 503.0 377.5Q536 364 561.0 343.5Q586 323 600.0 291.5Q614 260 614 214Q614 153 591.5 110.5Q569 68 530.5 42.0Q492 16 443.0 4.0Q394 -8 342 -8Z"/>
+      </g>
+      <g class="gl-fill-group">
+        <path class="gl gl-fill" data-delay="120" transform="translate(53.44,334) scale(0.16000,-0.16000)" d="M1 0 277 708H437L710 0H556L512 121H199L155 0ZM245 250H467L357 556Z"/>
+        <path class="gl gl-fill" data-delay="230" transform="translate(177.20,334) scale(0.16000,-0.16000)" d="M75 0V708H342Q453 708 531.5 666.5Q610 625 651.5 545.5Q693 466 693 352Q693 241 652.5 162.0Q612 83 534.0 41.5Q456 0 343 0ZM218 131H342Q416 131 461.5 159.5Q507 188 528.0 238.0Q549 288 549 353Q549 416 528.5 467.0Q508 518 462.0 547.0Q416 576 339 576H218Z"/>
+        <path class="gl gl-fill" data-delay="340" transform="translate(304.00,334) scale(0.16000,-0.16000)" d="M75 0V708H221L548 229V708H691V0H549L218 474V0Z"/>
+        <path class="gl gl-fill" data-delay="120" transform="translate(20.76,380) scale(0.04200,-0.04200)" d="M75 0V708H218V0Z"/>
+        <path class="gl gl-fill" data-delay="131" transform="translate(40.07,380) scale(0.04200,-0.04200)" d="M75 0V708H265L454 366L641 708H824V0H681V517L480 158H422L218 517V0Z"/>
+        <path class="gl gl-fill" data-delay="142" transform="translate(84.82,380) scale(0.04200,-0.04200)" d="M75 0V708H351Q432 708 492.5 683.5Q553 659 586.0 605.5Q619 552 619 463Q619 380 582.5 324.0Q546 268 483.0 240.5Q420 213 340 213H218V0ZM218 341H338Q402 341 439.5 371.5Q477 402 477 464Q477 519 445.5 547.0Q414 575 345 575H218Z"/>
+        <path class="gl gl-fill" data-delay="153" transform="translate(119.25,380) scale(0.04200,-0.04200)" d="M385 -8Q276 -8 197.5 38.0Q119 84 77.5 165.5Q36 247 36 353Q36 461 78.5 543.0Q121 625 200.0 670.5Q279 716 388 716Q496 716 574.0 671.0Q652 626 694.5 545.0Q737 464 737 356Q737 250 694.5 167.5Q652 85 573.5 38.5Q495 -8 385 -8ZM387 126Q459 126 504.0 159.0Q549 192 569.5 244.0Q590 296 590 353Q590 395 578.5 436.0Q567 477 543.0 510.0Q519 543 480.0 562.5Q441 582 386 582Q315 582 270.0 549.5Q225 517 203.5 465.0Q182 413 182 354Q182 295 203.5 243.0Q225 191 270.5 158.5Q316 126 387 126Z"/>
+        <path class="gl gl-fill" data-delay="164" transform="translate(158.72,380) scale(0.04200,-0.04200)" d="M75 0V708H360Q413 708 461.5 697.5Q510 687 549.0 662.0Q588 637 610.5 592.5Q633 548 633 479Q633 428 616.0 387.0Q599 346 566.0 317.0Q533 288 487 272L644 0H483L345 249H218V0ZM218 376H350Q381 376 406.5 381.5Q432 387 450.5 399.0Q469 411 479.5 431.0Q490 451 490 480Q491 517 474.5 537.5Q458 558 428.5 566.5Q399 575 359 575H218Z"/>
+        <path class="gl gl-fill" data-delay="175" transform="translate(194.65,380) scale(0.04200,-0.04200)" d="M225 0V575H9V708H586V575H369V0Z"/>
+        <path class="gl gl-fill" data-delay="186" transform="translate(226.64,380) scale(0.04200,-0.04200)" d="M1 0 277 708H437L710 0H556L512 121H199L155 0ZM245 250H467L357 556Z"/>
+        <path class="gl gl-fill" data-delay="197" transform="translate(263.51,380) scale(0.04200,-0.04200)" d="M377 -8Q268 -8 191.5 36.5Q115 81 75.5 162.0Q36 243 36 351Q36 461 76.5 543.0Q117 625 193.0 670.5Q269 716 376 716Q457 716 521.0 688.5Q585 661 624.5 607.5Q664 554 674 476H536Q523 525 483.5 553.5Q444 582 379 582Q307 582 264.5 549.5Q222 517 203.0 465.5Q184 414 184 357Q184 298 204.0 245.0Q224 192 267.5 159.0Q311 126 382 126Q424 126 457.0 138.5Q490 151 511.5 175.0Q533 199 541 232H684Q675 155 632.0 101.0Q589 47 523.0 19.5Q457 -8 377 -8Z"/>
+        <path class="gl gl-fill" data-delay="208" transform="translate(300.49,380) scale(0.04200,-0.04200)" d="M75 0V708H218V0Z"/>
+        <path class="gl gl-fill" data-delay="219" transform="translate(319.80,380) scale(0.04200,-0.04200)" d="M385 -8Q276 -8 197.5 38.0Q119 84 77.5 165.5Q36 247 36 353Q36 461 78.5 543.0Q121 625 200.0 670.5Q279 716 388 716Q496 716 574.0 671.0Q652 626 694.5 545.0Q737 464 737 356Q737 250 694.5 167.5Q652 85 573.5 38.5Q495 -8 385 -8ZM387 126Q459 126 504.0 159.0Q549 192 569.5 244.0Q590 296 590 353Q590 395 578.5 436.0Q567 477 543.0 510.0Q519 543 480.0 562.5Q441 582 386 582Q315 582 270.0 549.5Q225 517 203.5 465.0Q182 413 182 354Q182 295 203.5 243.0Q225 191 270.5 158.5Q316 126 387 126Z"/>
+        <path class="gl gl-fill" data-delay="230" transform="translate(359.27,380) scale(0.04200,-0.04200)" d="M75 0V708H221L548 229V708H691V0H549L218 474V0Z"/>
+        <path class="gl gl-fill" data-delay="241" transform="translate(398.44,380) scale(0.04200,-0.04200)" d="M75 0V708H585V575H218V415H533V287H218V132H585V0Z"/>
+        <path class="gl gl-fill" data-delay="252" transform="translate(431.52,380) scale(0.04200,-0.04200)" d="M342 -8Q268 -8 204.5 15.0Q141 38 98.5 88.0Q56 138 45 217H191Q200 183 224.0 162.5Q248 142 281.5 133.0Q315 124 352 124Q380 124 407.0 131.0Q434 138 451.5 155.0Q469 172 469 201Q469 223 459.5 237.0Q450 251 432.5 259.5Q415 268 390 275Q369 281 346.5 285.0Q324 289 302.5 295.0Q281 301 261 309Q223 319 188.0 333.5Q153 348 126.0 370.5Q99 393 83.5 427.0Q68 461 68 509Q68 561 85.5 597.0Q103 633 132.5 656.5Q162 680 198.5 693.0Q235 706 272.0 711.0Q309 716 342 716Q411 716 466.0 692.0Q521 668 556.0 620.0Q591 572 596 499H457Q453 529 435.0 548.0Q417 567 389.5 576.0Q362 585 328 585Q306 585 285.0 581.0Q264 577 247.5 568.5Q231 560 221.5 546.0Q212 532 212 512Q212 492 223.0 477.5Q234 463 255.5 452.5Q277 442 306 433Q336 423 369.0 417.0Q402 411 432 401Q470 391 503.0 377.5Q536 364 561.0 343.5Q586 323 600.0 291.5Q614 260 614 214Q614 153 591.5 110.5Q569 68 530.5 42.0Q492 16 443.0 4.0Q394 -8 342 -8Z"/>
+      </g>
+  </svg>
+  <div class="loader-controls">
+    <button type="button" id="loaderPause" aria-label="Pausar animación">⏸</button>
+    <button type="button" id="loaderReplay" aria-label="Repetir animación">⟲</button>
   </div>
-  <div class="loader-track"><div class="loader-fill" id="loaderFill"></div></div>
 </div>
 
 <main>
@@ -748,7 +788,7 @@
 
 <script>
 var CATS = [{"name": "Perfumes Hombre", "emoji": "🧔"}, {"name": "Perfumes Mujer", "emoji": "💐"}, {"name": "Perfumes Unisex y Niños", "emoji": "🌸"}, {"name": "Tecnología", "emoji": "🔌"}, {"name": "Varios", "emoji": "🧰"}];
-var PRODUCTS = [{"cat": "Perfumes Hombre", "name": "Fakhar Platinum (100 ml)", "marca": "Lattafa", "emoji": "🧔", "price": 60, "id": 0}, {"cat": "Perfumes Hombre", "name": "Facconable (80 ml)", "marca": "Armaf", "emoji": "🧔", "price": 50, "id": 1}, {"cat": "Perfumes Hombre", "name": "Hayaati Black (100 ml)", "marca": "Lattafa", "emoji": "🧔", "price": 60, "id": 2}, {"cat": "Perfumes Hombre", "name": "Sceptre Malachite", "marca": "Maison Alhambra", "emoji": "🧔", "price": 60, "id": 3}, {"cat": "Perfumes Hombre", "name": "Arabia The Beauty (100 ml)", "marca": "Le Chameu", "emoji": "🧔", "price": 65, "id": 4}, {"cat": "Perfumes Hombre", "name": "Odyssey Mandarin Sky (100 ml)", "marca": "Armaf", "emoji": "🧔", "price": 65, "id": 5}, {"cat": "Perfumes Hombre", "name": "Odyssey Homme (100 ml)", "marca": "Armaf", "emoji": "🧔", "price": 65, "id": 6}, {"cat": "Perfumes Hombre", "name": "Fakhar Gold Extrait", "marca": "Lattafa", "emoji": "🧔", "price": 60, "id": 7}, {"cat": "Perfumes Hombre", "name": "Ventana Pour Homme (100 ml)", "marca": "Armaf", "emoji": "🧔", "price": 60, "id": 8}, {"cat": "Perfumes Hombre", "name": "L'Aventure", "marca": "Al Haramain", "emoji": "🧔", "price": 55, "id": 9}, {"cat": "Perfumes Hombre", "name": "Khamrah Qahwa (100 ml)", "marca": "Lattafa", "emoji": "🧔", "price": 65, "id": 10}, {"cat": "Perfumes Hombre", "name": "Odyssey Tyran (100 ml)", "marca": "Armaf", "emoji": "🧔", "price": 65, "id": 11}, {"cat": "Perfumes Hombre", "name": "Caballo (100 ml)", "marca": "Armaf", "emoji": "🧔", "price": 60, "id": 12}, {"cat": "Perfumes Hombre", "name": "Fabulo Intense (80 ml)", "marca": "Maison Alhambra", "emoji": "🧔", "price": 55, "id": 13}, {"cat": "Perfumes Hombre", "name": "Odyssey White (100 ml)", "marca": "Armaf", "emoji": "🧔", "price": 55, "id": 14}, {"cat": "Perfumes Hombre", "name": "Odyssey Aqua (100 ml)", "marca": "Armaf", "emoji": "🧔", "price": 55, "id": 15}, {"cat": "Perfumes Mujer", "name": "Yara (100 ml)", "marca": "Lattafa", "emoji": "💐", "price": 60, "id": 16}, {"cat": "Perfumes Mujer", "name": "Yara Moi", "marca": "Lattafa", "emoji": "💐", "price": 60, "id": 17}, {"cat": "Perfumes Mujer", "name": "Arabia Haya (100 ml)", "marca": "Le Chameu", "emoji": "💐", "price": 55, "id": 18}, {"cat": "Perfumes Mujer", "name": "Ansaam Gold (100 ml)", "marca": "Lattafa Pride", "emoji": "💐", "price": 65, "id": 19}, {"cat": "Perfumes Mujer", "name": "Marshmallow Blush (100 ml)", "marca": "Paris Corner", "emoji": "💐", "price": 75, "id": 20}, {"cat": "Perfumes Mujer", "name": "Arabia Haya Crush (100 ml)", "marca": "Emper", "emoji": "💐", "price": 55, "id": 21}, {"cat": "Perfumes Mujer", "name": "Angham (100 ml)", "marca": "Lattafa", "emoji": "💐", "price": 65, "id": 22}, {"cat": "Perfumes Mujer", "name": "Nights of New York (100 ml)", "marca": "—", "emoji": "💐", "price": 65, "id": 23}, {"cat": "Perfumes Mujer", "name": "Roamer of New York (100 ml)", "marca": "—", "emoji": "💐", "price": 65, "id": 24}, {"cat": "Perfumes Mujer", "name": "Eclaire Pistache", "marca": "Lattafa", "emoji": "💐", "price": 65, "id": 25}, {"cat": "Perfumes Mujer", "name": "Eclaire Banoffi", "marca": "Lattafa", "emoji": "💐", "price": 65, "id": 26}, {"cat": "Perfumes Mujer", "name": "Eclaire", "marca": "Lattafa", "emoji": "💐", "price": 65, "id": 27}, {"cat": "Perfumes Mujer", "name": "Como Moiselle (100 ml)", "marca": "Maison Alhambra", "emoji": "💐", "price": 55, "id": 28}, {"cat": "Perfumes Mujer", "name": "Now Women (100 ml)", "marca": "De Rave", "emoji": "💐", "price": 60, "id": 29}, {"cat": "Perfumes Mujer", "name": "Tag Donna Colorata (100 ml)", "marca": "Armaf", "emoji": "💐", "price": 60, "id": 30}, {"cat": "Perfumes Unisex y Niños", "name": "Khamrah Dukan (100 ml)", "marca": "Lattafa", "emoji": "🌸", "price": 65, "id": 31}, {"cat": "Perfumes Unisex y Niños", "name": "Chocolate Fudge (niños) (50 ml)", "marca": "Tubbees", "emoji": "🌸", "price": 35, "id": 32}, {"cat": "Tecnología", "name": "Control Fire TV HD 2026", "marca": "Amazon", "emoji": "🔌", "price": 45, "id": 33}, {"cat": "Tecnología", "name": "Echo Show 11 (3ra gen) (Grafito)", "marca": "Amazon", "emoji": "🔌", "price": 299, "id": 34}, {"cat": "Tecnología", "name": "Echo Dot Max (Grafito/Blanco)", "marca": "Amazon", "emoji": "🔌", "price": 139, "id": 35}, {"cat": "Tecnología", "name": "Echo Spot (Azul cielo)", "marca": "Amazon", "emoji": "🔌", "price": 85, "id": 36}, {"cat": "Tecnología", "name": "Protector Tablet Fire HD 10", "marca": "Amazon", "emoji": "🔌", "price": 29, "id": 37}, {"cat": "Tecnología", "name": "Protector Tablet Fire HD 8", "marca": "Amazon", "emoji": "🔌", "price": 29, "id": 38}, {"cat": "Tecnología", "name": "Protector Tablet Fire HD 8 (Gatito)", "marca": "Amazon", "emoji": "🔌", "price": 29, "id": 39}, {"cat": "Tecnología", "name": "Repuesto extensor HDMI Fire TV Stick", "marca": "Amazon", "emoji": "🔌", "price": 8, "id": 40}, {"cat": "Tecnología", "name": "Repuesto cable Fire TV Stick", "marca": "Amazon", "emoji": "🔌", "price": 5, "id": 41}, {"cat": "Tecnología", "name": "Control Chromecast 4K/HD", "marca": "Google", "emoji": "🔌", "price": 19, "id": 42}, {"cat": "Tecnología", "name": "Forro control Chromecast 4K/HD", "marca": "Google", "emoji": "🔌", "price": 5, "id": 43}, {"cat": "Tecnología", "name": "Luces Bluetooth RGBIC 5 m", "marca": "Govee", "emoji": "🔌", "price": 39, "id": 44}, {"cat": "Tecnología", "name": "Luces WiFi RGB 10 m", "marca": "Govee", "emoji": "🔌", "price": 69, "id": 45}, {"cat": "Tecnología", "name": "Luces WiFi 20 m", "marca": "Govee", "emoji": "🔌", "price": 109, "id": 46}, {"cat": "Tecnología", "name": "Luces LED RGBIC 10 m", "marca": "Govee", "emoji": "🔌", "price": 69, "id": 47}, {"cat": "Tecnología", "name": "Adaptador Bluetooth para audio", "marca": "—", "emoji": "🔌", "price": 39, "id": 48}, {"cat": "Varios", "name": "Magnesio 120 tabletas", "marca": "—", "emoji": "🧰", "price": 25, "id": 49}, {"cat": "Varios", "name": "Lápiz óptico (varios colores)", "marca": "—", "emoji": "🧰", "price": 2, "id": 50}];
+var PRODUCTS = [{"cat": "Perfumes Hombre", "name": "Fakhar Platinum (100 ml)", "marca": "Lattafa", "emoji": "🧔", "price": 60, "id": 0, "img": "productos/hombre-1.jpg"}, {"cat": "Perfumes Hombre", "name": "Facconable (80 ml)", "marca": "Armaf", "emoji": "🧔", "price": 50, "id": 1}, {"cat": "Perfumes Hombre", "name": "Hayaati Black (100 ml)", "marca": "Lattafa", "emoji": "🧔", "price": 60, "id": 2, "img": "productos/hombre-3.jpg"}, {"cat": "Perfumes Hombre", "name": "Sceptre Malachite", "marca": "Maison Alhambra", "emoji": "🧔", "price": 60, "id": 3}, {"cat": "Perfumes Hombre", "name": "Arabia The Beauty (100 ml)", "marca": "Le Chameu", "emoji": "🧔", "price": 65, "id": 4}, {"cat": "Perfumes Hombre", "name": "Odyssey Mandarin Sky (100 ml)", "marca": "Armaf", "emoji": "🧔", "price": 65, "id": 5}, {"cat": "Perfumes Hombre", "name": "Odyssey Homme (100 ml)", "marca": "Armaf", "emoji": "🧔", "price": 65, "id": 6, "img": "productos/hombre-2.jpg"}, {"cat": "Perfumes Hombre", "name": "Fakhar Gold Extrait", "marca": "Lattafa", "emoji": "🧔", "price": 60, "id": 7}, {"cat": "Perfumes Hombre", "name": "Ventana Pour Homme (100 ml)", "marca": "Armaf", "emoji": "🧔", "price": 60, "id": 8}, {"cat": "Perfumes Hombre", "name": "L'Aventure", "marca": "Al Haramain", "emoji": "🧔", "price": 55, "id": 9, "img": "productos/hombre-4.jpg"}, {"cat": "Perfumes Hombre", "name": "Khamrah Qahwa (100 ml)", "marca": "Lattafa", "emoji": "🧔", "price": 65, "id": 10}, {"cat": "Perfumes Hombre", "name": "Odyssey Tyran (100 ml)", "marca": "Armaf", "emoji": "🧔", "price": 65, "id": 11}, {"cat": "Perfumes Hombre", "name": "Caballo (100 ml)", "marca": "Armaf", "emoji": "🧔", "price": 60, "id": 12, "img": "productos/hombre-5.jpg"}, {"cat": "Perfumes Hombre", "name": "Fabulo Intense (80 ml)", "marca": "Maison Alhambra", "emoji": "🧔", "price": 55, "id": 13}, {"cat": "Perfumes Hombre", "name": "Odyssey White (100 ml)", "marca": "Armaf", "emoji": "🧔", "price": 55, "id": 14}, {"cat": "Perfumes Hombre", "name": "Odyssey Aqua (100 ml)", "marca": "Armaf", "emoji": "🧔", "price": 55, "id": 15}, {"cat": "Perfumes Mujer", "name": "Yara (100 ml)", "marca": "Lattafa", "emoji": "💐", "price": 60, "id": 16, "img": "productos/mujer-1.jpg"}, {"cat": "Perfumes Mujer", "name": "Yara Moi", "marca": "Lattafa", "emoji": "💐", "price": 60, "id": 17}, {"cat": "Perfumes Mujer", "name": "Arabia Haya (100 ml)", "marca": "Le Chameu", "emoji": "💐", "price": 55, "id": 18}, {"cat": "Perfumes Mujer", "name": "Ansaam Gold (100 ml)", "marca": "Lattafa Pride", "emoji": "💐", "price": 65, "id": 19, "img": "productos/mujer-3.jpg"}, {"cat": "Perfumes Mujer", "name": "Marshmallow Blush (100 ml)", "marca": "Paris Corner", "emoji": "💐", "price": 75, "id": 20, "img": "productos/mujer-2.jpg"}, {"cat": "Perfumes Mujer", "name": "Arabia Haya Crush (100 ml)", "marca": "Emper", "emoji": "💐", "price": 55, "id": 21}, {"cat": "Perfumes Mujer", "name": "Angham (100 ml)", "marca": "Lattafa", "emoji": "💐", "price": 65, "id": 22, "img": "productos/mujer-5.jpg"}, {"cat": "Perfumes Mujer", "name": "Nights of New York (100 ml)", "marca": "—", "emoji": "💐", "price": 65, "id": 23}, {"cat": "Perfumes Mujer", "name": "Roamer of New York (100 ml)", "marca": "—", "emoji": "💐", "price": 65, "id": 24}, {"cat": "Perfumes Mujer", "name": "Eclaire Pistache", "marca": "Lattafa", "emoji": "💐", "price": 65, "id": 25}, {"cat": "Perfumes Mujer", "name": "Eclaire Banoffi", "marca": "Lattafa", "emoji": "💐", "price": 65, "id": 26}, {"cat": "Perfumes Mujer", "name": "Eclaire", "marca": "Lattafa", "emoji": "💐", "price": 65, "id": 27}, {"cat": "Perfumes Mujer", "name": "Como Moiselle (100 ml)", "marca": "Maison Alhambra", "emoji": "💐", "price": 55, "id": 28, "img": "productos/mujer-4.jpg"}, {"cat": "Perfumes Mujer", "name": "Now Women (100 ml)", "marca": "De Rave", "emoji": "💐", "price": 60, "id": 29}, {"cat": "Perfumes Mujer", "name": "Tag Donna Colorata (100 ml)", "marca": "Armaf", "emoji": "💐", "price": 60, "id": 30}, {"cat": "Perfumes Unisex y Niños", "name": "Khamrah Dukan (100 ml)", "marca": "Lattafa", "emoji": "🌸", "price": 65, "id": 31, "img": "productos/unisex-1.jpg"}, {"cat": "Perfumes Unisex y Niños", "name": "Chocolate Fudge (niños) (50 ml)", "marca": "Tubbees", "emoji": "🌸", "price": 35, "id": 32, "img": "productos/unisex-2.jpg"}, {"cat": "Tecnología", "name": "Control Fire TV HD 2026", "marca": "Amazon", "emoji": "🔌", "price": 45, "id": 33}, {"cat": "Tecnología", "name": "Echo Show 11 (3ra gen) (Grafito)", "marca": "Amazon", "emoji": "🔌", "price": 299, "id": 34, "img": "productos/tecnologia-1.jpg"}, {"cat": "Tecnología", "name": "Echo Dot Max (Grafito/Blanco)", "marca": "Amazon", "emoji": "🔌", "price": 139, "id": 35, "img": "productos/tecnologia-2.jpg"}, {"cat": "Tecnología", "name": "Echo Spot (Azul cielo)", "marca": "Amazon", "emoji": "🔌", "price": 85, "id": 36, "img": "productos/tecnologia-3.jpg"}, {"cat": "Tecnología", "name": "Protector Tablet Fire HD 10", "marca": "Amazon", "emoji": "🔌", "price": 29, "id": 37, "img": "productos/varios-3.jpg"}, {"cat": "Tecnología", "name": "Protector Tablet Fire HD 8", "marca": "Amazon", "emoji": "🔌", "price": 29, "id": 38}, {"cat": "Tecnología", "name": "Protector Tablet Fire HD 8 (Gatito)", "marca": "Amazon", "emoji": "🔌", "price": 29, "id": 39}, {"cat": "Tecnología", "name": "Repuesto extensor HDMI Fire TV Stick", "marca": "Amazon", "emoji": "🔌", "price": 8, "id": 40, "img": "productos/varios-5.jpg"}, {"cat": "Tecnología", "name": "Repuesto cable Fire TV Stick", "marca": "Amazon", "emoji": "🔌", "price": 5, "id": 41}, {"cat": "Tecnología", "name": "Control Chromecast 4K/HD", "marca": "Google", "emoji": "🔌", "price": 19, "id": 42, "img": "productos/tecnologia-5.jpg"}, {"cat": "Tecnología", "name": "Forro control Chromecast 4K/HD", "marca": "Google", "emoji": "🔌", "price": 5, "id": 43}, {"cat": "Tecnología", "name": "Luces Bluetooth RGBIC 5 m", "marca": "Govee", "emoji": "🔌", "price": 39, "id": 44}, {"cat": "Tecnología", "name": "Luces WiFi RGB 10 m", "marca": "Govee", "emoji": "🔌", "price": 69, "id": 45}, {"cat": "Tecnología", "name": "Luces WiFi 20 m", "marca": "Govee", "emoji": "🔌", "price": 109, "id": 46, "img": "productos/tecnologia-4.jpg"}, {"cat": "Tecnología", "name": "Luces LED RGBIC 10 m", "marca": "Govee", "emoji": "🔌", "price": 69, "id": 47}, {"cat": "Tecnología", "name": "Adaptador Bluetooth para audio", "marca": "—", "emoji": "🔌", "price": 39, "id": 48, "img": "productos/varios-4.jpg"}, {"cat": "Varios", "name": "Magnesio 120 tabletas", "marca": "—", "emoji": "🧰", "price": 25, "id": 49, "img": "productos/varios-1.jpg"}, {"cat": "Varios", "name": "Lápiz óptico (varios colores)", "marca": "—", "emoji": "🧰", "price": 2, "id": 50, "img": "productos/varios-2.jpg"}];
 var SLIDES = [{"words": ["Perfumes", "Hombre", "Mujer", "Niños"], "photoCat": "Perfumes Hombre"}, {"words": ["Tecnología", "Echo", "Govee", "Chromecast"], "photoCat": "Tecnología"}, {"words": ["Perfumes", "Lattafa", "Armaf", "Varios"], "photoCat": "Perfumes Mujer"}];
 var HERO_TILES = [{"cat": "Perfumes Hombre", "name": "Fakhar Platinum (100 ml)", "marca": "Lattafa", "emoji": "🧔", "price": 60, "id": 0}, {"cat": "Perfumes Hombre", "name": "Facconable (80 ml)", "marca": "Armaf", "emoji": "🧔", "price": 50, "id": 1}, {"cat": "Perfumes Hombre", "name": "Hayaati Black (100 ml)", "marca": "Lattafa", "emoji": "🧔", "price": 60, "id": 2}, {"cat": "Perfumes Hombre", "name": "Sceptre Malachite", "marca": "Maison Alhambra", "emoji": "🧔", "price": 60, "id": 3}];
 var WA_NUMBER = "593987292016";
@@ -863,32 +903,142 @@ window.__lenisUnlock = function(){ if (window.__lenis) window.__lenis.start(); d
     document.querySelectorAll('[data-reveal]').forEach(function(el){ el.classList.add('in'); });
   }, 4000);
 
-  // ---- loader ----
+  // ---- loader: logo build animation ----
+  // Draw (0-2650ms, ring + glyph outlines, staggered) -> crossfade to filled
+  // (3100-3800ms) -> hold (3800-5000ms) -> fade out (5000-5600ms) -> loop.
+  // Real page-load gating (finishLoader) only *requests* an exit; the loop
+  // itself waits for the next hold window so the mark always finishes a
+  // clean draw+fill before the panel slides away.
   var loader = document.getElementById('loader');
-  var loaderFill = document.getElementById('loaderFill');
-  var loaderMark = document.querySelector('.loader-mark');
   window.__lenisLock();
-  var MIN_VISIBLE = PREFERS_REDUCED ? 0 : 450;
-  var MAX_VISIBLE = PREFERS_REDUCED ? 0 : 1200;
-  var EXIT_MS = PREFERS_REDUCED ? 0 : 450;
-  requestAnimationFrame(function(){ loaderMark.classList.add('in'); loaderFill.classList.add('go'); });
-  var started = false;
-  function finishLoader(){
+
+  var CYCLE_MS = 5600, DRAW_MS = 2650, CROSSFADE_START = 3100, CROSSFADE_MS = 700,
+      HOLD_START = 3800, HOLD_END = 5000;
+
+  function ease(v) { v = Math.max(0, Math.min(1, v)); return 0.5 - 0.5 * Math.cos(Math.PI * v); }
+
+  var ringPath = document.getElementById('ringPath');
+  var lionImg = document.getElementById('lionImg');
+  var outlineGlyphs = Array.prototype.slice.call(document.querySelectorAll('.gl-outline'));
+  var fillGroupEl = document.querySelector('.gl-fill-group');
+  var outlineGroupEl = document.querySelector('.gl-outline-group');
+  var loaderSvg = document.getElementById('loaderSvg');
+  var loaderPauseBtn = document.getElementById('loaderPause');
+  var loaderReplayBtn = document.getElementById('loaderReplay');
+
+  var ringLen = 0, glyphLens = [];
+  function measurePaths() {
+    ringLen = ringPath.getTotalLength();
+    glyphLens = outlineGlyphs.map(function (p) { return p.getTotalLength(); });
+  }
+
+  function renderFrame(t) {
+    // ring + icon
+    var ringV = ease(Math.min(1, t / DRAW_MS));
+    ringPath.style.strokeDasharray = ringLen;
+    ringPath.style.strokeDashoffset = ringLen * (1 - ringV);
+    // glyph outlines, each staggered by its own data-delay, all finishing by DRAW_MS
+    outlineGlyphs.forEach(function (p, i) {
+      var delay = parseFloat(p.getAttribute('data-delay')) || 0;
+      var dur = Math.max(1, DRAW_MS - delay);
+      var v = ease((t - delay) / dur);
+      p.style.strokeDasharray = glyphLens[i];
+      p.style.strokeDashoffset = glyphLens[i] * (1 - v);
+    });
+    // crossfade outline -> filled (and the lion raster fades in alongside)
+    var cf = ease((t - CROSSFADE_START) / CROSSFADE_MS);
+    outlineGroupEl.style.opacity = String(1 - cf);
+    fillGroupEl.style.opacity = String(cf);
+    lionImg.style.opacity = String(cf);
+    // whole-mark fade out at the very end of the cycle
+    var fadeV = t > HOLD_END ? ease((t - HOLD_END) / (CYCLE_MS - HOLD_END)) : 0;
+    loaderSvg.style.opacity = String(1 - fadeV);
+  }
+
+  var rafId = null, cycleStart = 0, pausedAt = null, exitRequested = false, started = false;
+
+  function finishLoader() {
+    exitRequested = true;
+  }
+
+  function doExit() {
     if (started) return;
     started = true;
+    if (rafId) cancelAnimationFrame(rafId);
     document.body.classList.add('hero-ready');
     window.__heroReady && window.__heroReady();
     window.__lenisUnlock();
     loader.classList.add('exit');
-    setTimeout(function(){ loader.remove(); }, EXIT_MS + 20);
+    setTimeout(function () { loader.remove(); }, 470);
   }
+
+  function tick(now) {
+    if (pausedAt !== null) return;
+    var t = (now - cycleStart) % CYCLE_MS;
+    renderFrame(t);
+    // only allowed to exit once a full cycle has reached its held, fully-filled state
+    // Exit any time from the hold onward (not a narrow window): a throttled
+    // background tab can skip frames and jump straight past a tight range.
+    if (exitRequested && t >= HOLD_START) { doExit(); return; }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function play() {
+    if (pausedAt === null) return;
+    cycleStart += performance.now() - pausedAt;
+    pausedAt = null;
+    loaderPauseBtn.setAttribute('aria-label', 'Pausar animación');
+    loaderPauseBtn.textContent = '⏸';
+    rafId = requestAnimationFrame(tick);
+  }
+  function pause() {
+    if (pausedAt !== null) return;
+    pausedAt = performance.now();
+    if (rafId) cancelAnimationFrame(rafId);
+    loaderPauseBtn.setAttribute('aria-label', 'Reanudar animación');
+    loaderPauseBtn.textContent = '▶';
+  }
+  function replay() {
+    cycleStart = performance.now();
+    if (pausedAt !== null) pausedAt = cycleStart;
+    renderFrame(0);
+  }
+
+  if (PREFERS_REDUCED) {
+    measurePaths();
+    renderFrame(HOLD_START + 1);
+    loaderPauseBtn.disabled = true;
+    loaderReplayBtn.disabled = true;
+  } else {
+    measurePaths();
+    cycleStart = performance.now();
+    rafId = requestAnimationFrame(tick);
+    loaderPauseBtn.addEventListener('click', function () { pausedAt === null ? pause() : play(); });
+    loaderReplayBtn.addEventListener('click', replay);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) pause(); else if (!started) play();
+    });
+  }
+
+  var MIN_VISIBLE = PREFERS_REDUCED ? 0 : 450;
+  var MAX_VISIBLE = PREFERS_REDUCED ? 0 : 5600;
   var minTimer = setTimeout(finishLoader, MIN_VISIBLE);
-  var maxTimer = setTimeout(finishLoader, MAX_VISIBLE);
+  setTimeout(finishLoader, MAX_VISIBLE);
   if (document.readyState === 'complete') {
     clearTimeout(minTimer); minTimer = setTimeout(finishLoader, MIN_VISIBLE);
   } else {
-    window.addEventListener('load', function(){ clearTimeout(minTimer); minTimer = setTimeout(finishLoader, MIN_VISIBLE); });
+    window.addEventListener('load', function () { clearTimeout(minTimer); minTimer = setTimeout(finishLoader, MIN_VISIBLE); });
   }
+  if (PREFERS_REDUCED) setTimeout(doExit, 20);
+  // Safety net: rAF is throttled or fully suspended while a tab is
+  // backgrounded, which would otherwise strand the loader forever. This
+  // doesn't depend on the rAF loop at all, so it always fires.
+  setTimeout(function () {
+    if (started) return;
+    measurePaths();
+    renderFrame(HOLD_START + 1);
+    doExit();
+  }, 6500);
 
   // ---- hero title + tagline (gated on loader ready) ----
   var heroDone = false;
@@ -1004,8 +1154,11 @@ window.__lenisUnlock = function(){ if (window.__lenis) window.__lenis.start(); d
   }
   function card(p){
     var cotiza = !(p.price > 0);
+    var thumb = p.img
+      ? '<div class="thumb"><img src="' + p.img + '" alt="" loading="lazy" decoding="async"><span class="badge ok">Bajo pedido</span></div>'
+      : '<div class="thumb icon-tile" style="font-size:2.6rem;">' + (p.emoji || '📦') + '<span class="badge ok">Bajo pedido</span></div>';
     return '<div class="card" data-id="' + p.id + '">' +
-      '<div class="thumb icon-tile" style="font-size:2.6rem;">' + (p.emoji || '📦') + '<span class="badge ok">Bajo pedido</span></div>' +
+      thumb +
       '<div class="body"><span class="cat-label">' + (p.marca && p.marca !== "—" ? p.marca : p.cat) + '</span><span class="name">' + p.name + '</span><span class="meta">Importado desde EE. UU.</span>' +
       '<div class="price-row"><span class="price">' + money(p.price) + '</span>' + (cotiza ? '' : '<span class="unit">c/u aprox.</span>') + '</div>' +
       '<div class="add-row"><div class="qty"><button class="dec">–</button><input type="text" class="qinput" value="1" inputmode="numeric"><button class="inc">+</button></div>' +
