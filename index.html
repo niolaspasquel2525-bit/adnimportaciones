@@ -121,11 +121,38 @@
   .hero-tile{position:absolute;width:6.5rem;height:6.5rem;border-radius:1rem;background:#fff;padding:0.5rem;box-shadow:0 1rem 2rem rgba(5,12,28,0.45);}
   .hero-tile img{width:100%;height:100%;object-fit:contain;}
   .hero-plate .overlay{position:absolute;inset:0;background:linear-gradient(to bottom, rgba(15,47,99,0.55), rgba(15,47,99,0.25), rgba(15,47,99,0.85));}
+
+  /* ---------- roaring lion (hero) ---------- */
+  .hero-lion{display:none;position:absolute;top:10%;right:-2%;height:min(58vh,440px);width:auto;pointer-events:none;opacity:0.5;transition:opacity 0.4s ease;}
+  @media (min-width:1024px) and (min-height:640px){ .hero-lion{display:block;} }
+  .hero-lion::before{content:"";position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(circle, rgba(232,82,92,0.6), transparent 65%);opacity:0;animation:roarGlow 6.4s ease-in-out infinite;}
+  .hero-lion-img{position:relative;height:100%;width:auto;display:block;filter:drop-shadow(0 1.5rem 3rem rgba(0,0,0,0.55));transform-origin:68% 58%;animation:lionLife 6.4s ease-in-out infinite;}
+  .roar-ring{position:absolute;left:81%;top:52%;width:1.1rem;height:1.1rem;margin:-0.55rem 0 0 -0.55rem;border-radius:50%;border:2px solid rgba(232,82,92,0.9);transform:scale(0.2);opacity:0;animation:roarRing 6.4s cubic-bezier(.2,.7,.3,1) infinite;}
+  .roar-ring.r2{animation-delay:-0.18s;border-color:rgba(255,255,255,0.65);}
+  .roar-ring.r3{animation-delay:-0.36s;border-color:rgba(232,82,92,0.55);}
+  @keyframes lionLife{
+    0%,84%{transform:scale(1) rotate(0deg);}
+    42%{transform:scale(1.012) rotate(0deg);}
+    89%{transform:scale(1.1) rotate(-2.5deg);}
+    92.5%{transform:scale(1.03) rotate(1.5deg);}
+    96%{transform:scale(1.07) rotate(-1deg);}
+    100%{transform:scale(1) rotate(0deg);}
+  }
+  @keyframes roarGlow{0%,83%{opacity:0;}89%{opacity:0.85;}97%{opacity:0;}100%{opacity:0;}}
+  @keyframes heroLionFlare{0%,84%{opacity:0.5;}90%{opacity:0.95;}97%{opacity:0.6;}100%{opacity:0.5;}}
+  .hero-lion{animation:heroLionFlare 6.4s ease-in-out infinite;}
+  @keyframes roarRing{
+    0%,87%{transform:scale(0.2);opacity:0;}
+    89%{opacity:0.9;}
+    100%{transform:scale(3.4);opacity:0;}
+  }
+  @media (prefers-reduced-motion: reduce){ .hero-lion-img,.roar-ring,.hero-lion::before{animation:none;} }
   .hero-title-wrap{padding:6rem 1.5rem 0;}
   @media (min-width:640px){ .hero-title-wrap{padding:6.5rem 2.5rem 0;} }
   .hero-title{font-size:11vw;font-weight:500;text-transform:uppercase;line-height:0.86;letter-spacing:-0.02em;}
   @media (max-width:640px){ .hero-title{font-size:13vw;} }
-  .hero-title .hl{color:var(--brand-light);}
+  .hero-title .hl{color:var(--brand-light);text-shadow:0 0.15em 0.6em rgba(0,0,0,0.65);}
+  .hero-title{text-shadow:0 0.1em 0.5em rgba(0,0,0,0.4);}
   .hero-bottom{margin-top:auto;padding:0 1.5rem 2rem;display:flex;flex-direction:column;gap:1.5rem;}
   @media (min-width:640px){ .hero-bottom{padding:0 2.5rem 2.5rem;flex-direction:row;justify-content:space-between;align-items:flex-end;} }
   .hero-tagline{font-size:2.1rem;font-weight:500;text-transform:uppercase;line-height:0.95;letter-spacing:-0.01em;color:rgba(255,255,255,0.88);}
@@ -472,6 +499,12 @@
       <div class="grain"></div>
       <div class="tiles" id="heroTiles"></div>
       <div class="overlay"></div>
+    </div>
+    <div class="hero-lion" aria-hidden="true">
+      <img class="hero-lion-img" src="/adn-lion.png" alt="">
+      <span class="roar-ring r1"></span>
+      <span class="roar-ring r2"></span>
+      <span class="roar-ring r3"></span>
     </div>
     <div class="hero-title-wrap">
       <h1 class="hero-title" id="heroTitle"></h1>
